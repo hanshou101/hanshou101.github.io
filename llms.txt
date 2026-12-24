@@ -1,108 +1,34 @@
-# 严崇文（hanshou101 / 小严同学）
+# 严崇文 · 新火
 
-> 古法全栈开发 · 古法全栈安全 · 维新派 AI 小学生 · 量化小学生。不做 AI，玩 AI。这行三个月一次改朝换代，我每次都在第一批。
+> 严崇文（小严同学，GitHub: hanshou101）的个人网站。古法拉坯，新火烧成：2020-12-17 到 2026-07-21 手写的 2,764 次提交转成一只瓶子，2026 年 8 月起派给 AI 代理的 2,067 单活烧成它的火。本版有效期至 2027.03，过期重做。
 
-主页：https://hanshou101.github.io/
-本版有效期至 2027.03，过期重写。最近更新 2026-12-24。整页已预渲染，不运行脚本也能读到全部正文，包括四篇长文。
+## 他是谁
+- 古法全栈开发，古法全栈安全，维新派 AI 小学生，量化小学生。
+- 主张：不做 AI，玩 AI。在人人都能生产的时代，评审权比生产权贵。
+- 十年写代码，五年红蓝攻防：15 场国家级、省市级护网重保，至今未丢一分，其中一次任裁判组；11 个大型行业代码审计项目；自建 CodeQL 规则库与四代审计工具链（正则、AST、AST 加 QL、AI）。
 
-## 定价公理
-一项能力的现值 = 0，当一个新手加 AI 在一个下午内能复现它；能力半衰期约三个月。
+## 数据
+- 手写时期：2,764 次提交，992 个活跃日，自建 97 个工具。按年 2020:10，2021:460，2022:841，2023:592，2024:555，2025:277，2026:29（至 7 月）。
+- 代理时期（2026-08 至 2026-12-24）：2,067 单，1,679 单已完成或在评审（81.2%）。北京时间 23:00 为交棒峰值 224 单，03:00 为夜班峰值 176 单，02:00 至 08:00 共 350 单（16.9%）。
 
-## 四类不折旧资产
-- 审美与评审权：十年写代码，五年红蓝攻防，磨出一双眼睛。AI 吐出来的东西，我一眼看得出是好是坏。在人人都能生产的时代，评审权比生产权贵。
-- 演进斜率：每三个月重算一次资产折旧表。「那个我三个月前就不用了」，这句话我得一直说得出口。
-- 活体作品：不用形容词，点开就能跑。
-- 不可压缩的时间：八年九仓同一个执念，五年半隔日手写提交，再加 2026 下半年的跨机多代理接力。
+## 在线作品
+- 降智雷达 v6.0（2026.12）：https://anti-ota-bench.vercel.app/ 查大模型有没有悄悄变笨的每日统考与验伤台。
+- 笔落方块（2026.11）：https://hanshou101.github.io/biluo/ 古诗词 × 俄罗斯方块，原创规则 2024-06-10。
+- HekayaTV（2026.07）：https://hanshou101.github.io/hekaya/ 面向中东、北非、拉美的 AI 短剧工作台。
+- 风经过的地方：https://wind-passes-by-code2video.vercel.app/ 代码动画的互动解剖展馆。原提示词与动画代码作者为 LINUX DO #3349216 · Cat3795（周同学）；严崇文负责源码解析、本机复现与展馆。
+- 《25°》：22 座城市高温夜的数据故事，The Pudding Cup 2026 参赛作。
 
-## 点得开的作品
-- [降智雷达](https://anti-ota-bench.vercel.app/)（2026.12 当季旗舰 · v6.0）：专治大模型偷偷降智。每天一套防背题的随机考卷，答案在本地算好。把模型的回复贴回来，一眼看出它今天有没有缩水。
-- [笔落方块](https://hanshou101.github.io/biluo/)（2026.11 当季旗舰）：一首诗，落成一盘俄罗斯方块。2024 年 6 月 10 日我想出来的规则：数一个字的笔画，除以七取余，余几就落哪一块。口诀是「一一一二二二四」。
-- [万能助手](https://github.com/hanshou101/omni-assistant-win)（2026.12 当季旗舰 · v0.2.5）：右键一按，八个方向。Windows 上跨软件的超级面板，还有一个 Obsidian 兄弟插件，两边互不绑死。
-- [HekayaTV](https://hanshou101.github.io/hekaya/)（2026.07 前季经典）：从一句话，到一部短剧。حكاية 是阿拉伯语的「故事」。面向中东、北非和拉美的 AI 短剧全流程工作台，八条路由全部静态预渲染。
-- [风经过的地方](https://wind-passes-by-code2video.vercel.app/)（Code2Video）：60 秒动画，全是代码画的。18 个 Python 文件，一共 89.5 KB，画出一分钟 1080p 的新海诚风春天。我把它拆开，做成了能动手看的展馆。 原提示词与动画代码：LINUX DO #3349216 · Cat3795（周同学）。我做的是源码深度解析、Apple M4 本机复现和互动解剖展馆。
+## 开源
+- 原创：https://github.com/hanshou101/omni-assistant-win（万能助手，Rust 与 Tauri v2）；proof-before-pay；dinner-tower；echo-mcp-apps-sim；Obsidian_PublicGitHubShare_InsteadOf_FeiShu；codex-fast-patch-kit（2026.08 已归零）。
+- 接手维护（原作者另有其人）：Easy-Git-Maintained；obsidian-git-Maintained；note-refactor-Maintained。
+- 共创：https://github.com/ILoveBingLu/P2PCLI ，作者是 Forrest，严崇文为共创者。
 
-## 原创开源仓
-- [omni-assistant-win](https://github.com/hanshou101/omni-assistant-win)：万能助手，Windows 原生跨软件超级面板
-- [Easy-Git-Maintained](https://github.com/hanshou101/Easy-Git-Maintained)：独立维护的 Easy Git，在 Obsidian 里管版本
-- [obsidian-git-Maintained](https://github.com/hanshou101/obsidian-git-Maintained)：深修安卓后台断网与 Capacitor 时序
-- [note-refactor-Maintained](https://github.com/hanshou101/note-refactor-Maintained)：拆分笔记，适配 Obsidian 1.15+，改用 Vite 构建
-- [Obsidian_PublicGitHubShare_InsteadOf_FeiShu](https://github.com/hanshou101/Obsidian_PublicGitHubShare_InsteadOf_FeiShu)：分形上下文方法论，用公开仓库分享文档
-- [proof-before-pay](https://github.com/hanshou101/proof-before-pay)：没有交付凭证就不付款的应付代理，PayPal AI Hackathon
-- [dinner-tower](https://github.com/hanshou101/dinner-tower)：按上菜时间倒排每道菜，Amazon Alexa+ Hackathon
-- [echo-mcp-apps-sim](https://github.com/hanshou101/echo-mcp-apps-sim)：在网页里模拟 Echo Show，测 MCP 服务
-- [biluo](https://github.com/hanshou101/biluo)：笔落方块的线上发布仓
-- [all-human-company-site](https://github.com/hanshou101/all-human-company-site)：全人公司
-- [fractal-triangle-replit](https://github.com/hanshou101/fractal-triangle-replit)：分形三角形演示，开箱即跑
-- [LongZu_6_writing](https://github.com/hanshou101/LongZu_6_writing)：《龙族 6》自动续写实验
-- [codex-fast-patch-kit](https://github.com/hanshou101/codex-fast-patch-kit)：研究和修补 macOS 版 Codex.app 的 fast 模式入口（2026.08 归零，留作战史）
+## 四篇长文（站内可读全文）
+1. 从「最强解题手」到「造尺者」
+2. 清晰化的陷阱
+3. 廉价的诅咒
+4. 保护带的幻觉
 
-## 共创，不是本人原创
-- [P2PCLI](https://github.com/ILoveBingLu/P2PCLI)：作者是 Forrest，做的是端到端加密的远程终端。我参与了三波深度打磨，公开合入 16 个 PR（2026-12-24 查），现在一起做宣传片。
-
-## 两把尺
-- 量年：2020-12-17 到 2026-07-21，2,043 天里 2,764 次提交，992 天有提交，约隔一天一次。
-- 量夜：2026-08-01 到 2026-12-24，跨机多代理派出 2,067 单任务，81.2% 已完成或在评审。23:00 人交棒 224 单，03:00 无人夜班 176 单。
-
-## 会归零的
-- 2025.12 做成，2026.03 归零：一周从零交付一整套 SaaS
-- 2025.03 做成，2025.09 归零：6 小时完成 2,000 道题、400 页识别
-- 2026.03 做成，2026.08 归零：研究和修补 macOS 版 Codex.app 的 fast 模式入口
-
-## 战史
-- 15 场国家级与省市级护网重保、攻防演练，至今未丢一分，其中一次坐在裁判组。
-- 自建企业级 CodeQL 规则库与四代代码审计工具链：正则 → AST → AST+QL → AI。
-- 11 个甲方的代码审计，包括某股份制银行、某央企数科总部、某省级农信、某头部手机厂商。
-- 挖出 RuoYi 的 0day；2021 年 vmd 与美洽的 Electron 本地代码执行漏洞。
-- 某国家级期货交易所核心交易系统测试，二进制与通讯协议，国内无先例。
-- 某银行鸿蒙 APP 双侧安全审计，ArkTS 加 Native C++，6 高危 5 中危。
-
-## 半公开主线与实验
-- 跨机多代理协同：多台 Mac、Windows 和云节点，编成一支会交接的队伍。把不同厂家的旗舰模型编在一起干活，背后是自研的中央记忆和纪律官。开工，先把项目树的上下文灌进去，再靠决策模型做语义补召回。收工，必须真机验真，不许甩锅；内部记忆硬隔离，一个字都不外泄。
-- 《棋逢对手》：你强它就强，每次让你惜败一招。13×13 的围棋和象棋对手，专给情绪价值。Apple M4 上同时跑 KataGo 超人主网和人类先验双网。全知导演、拟人演员、张力走廊，三层配合。默认宿敌模式约 75% 险胜，可你真下出大勺子，它照样无情反杀。它会停下来想，会有微小的表情；赛后把幕后胜率和暗绽摊开给你看。
-- ICPC × 华为 2026 全球算法挑战赛：6,607 人里第 880 名，没进奖牌线。CF2291，多机旗舰协作，演化了 12 代 C++ 多智能体路由求解器。账号 JokerEmperor，908.956 分，第 880 名，前 13.3%。没进奖牌线，如实写。
-- 《知元纪》与《不贰过》：一套在跑的人生操作系统。2A-META 个人操作系统，连着 LifeCopilot。自建分形上下文和 RefBake 跨库编译。《不贰过》有 59 条词条，能按拼音、分形三角和触发词，跨文字和图片搜出犯过的错。白天人机共写，夜里 AI 自己去候选区探索。
-- 《千里目 · AI 脉搏》：浏览器新标签页里的资讯雷达。Chrome 与 Edge 的 Manifest V3 扩展，分栏自己拖。X 光透视直接看穿内容，资讯源做成可插拔的包，还有一块多栏的财经盘后看板。
-- 多市场量化与 WorldQuant：量化小学生，A 股、港股、美股都在学。从 WorldQuant 一百多轮因子挖掘起步。延伸到 DuckDB 加时间序列算子的三市场形态选股工作台，看板用对数 K 线。
-- 离线审计工具链与云端算力：断网也能初审，开源模型自己托管。把多年代码审计的功底，沉淀成 Fortify SDL 增强：零依赖离线初审，报告自动对账。另一头在云端 GPU 上低成本自托管开源大模型，接进多代理工具链。L4 全显存驻留，实测 64.5 tok/s。
-- AI 视频工坊与三臂盲评：一边拍片，一边治 AI 腔。Blender 5.3 Metal 光影短片；剪映 MCP 原生导出的《三扇门一只猫》；跨海协作的 P2PCLI 宣传片。写作这边，同一道题三个写法盲着评，用体裁量表驯服 AI 审美，长出一部实验小说《重生 AI 前夜》。
-- 实验田（原型）：两个还在长的原型。《大衍》：用 Common Lisp 搭一个类矮人要塞的修仙 Roguelike 世界，等它自己涌现故事。零穿戴体感健身 RPG：基于 MediaPipe 姿态识别，把《健身环大冒险》搬进电脑摄像头。
-
-## 清台：94 条赛道里跨界的十件
-- 《魔数》，Kaggle · Google Quantum AI，15 万美元赛：把量子电路的总成本再压掉 7.35%
-- 《25°》，The Pudding Cup 2026：全球 22 城「睡不着的夜」
-- 《望楼》，2026 海丝泉州数字文创大赛：让一栋老银行自己讲故事
-- 《潮耳》，2026「越来越好」国际设计大赛 BDA：便宜到可以密集布设的海上耳朵
-- 《冰裂纹》，咪咕 · 南通崇川 AIGC 创作大赛：漫画风的叙事漫剧
-- 《一叠青》，2026 芜湖繁昌窑青白瓷创意设计大赛：一人份温茶器，三件同一条母线
-- 《赋格 FUGUE》，第二十七届（2027）真皮标志杯：三只包，像三个声部互相追
-- 《它不跑》，Button Shy「The 18 Card Challenge: Fear」：18 张牌，装进钱包的恐怖
-- 《总机》，第三届巴黎 Artefact AI Film Festival：一部关于断线的生成式短片
-- 《Proof Before Pay》《Dinner Tower》，PayPal 与 Amazon Alexa+ 国际黑客松：两个都开源了的代理
-
-## 书房：四篇长文
-1. [从「最强解题手」到「造尺者」](https://hanshou101.github.io/#read/rule-maker)：制度经济学 × 经济社会学 × 资本定价权。凡是能写出评分表的赛道，超额利润都正在归零。
-2. [清晰化的陷阱：从「标准树」到「压制偏误」](https://hanshou101.github.io/#read/legibility-trap)：政治人类学 × 森林生态学 × 控制论。把小火掐得越死，崩溃来得越猛。
-3. [廉价的诅咒：为什么「丝滑与省力」正在摧毁信任](https://hanshou101.github.io/#read/curse-of-cheapness)：演化生物学 × 信息经济学 × 战略博弈论。瞪羚逃命前，为什么要原地起跳。
-4. [保护带的幻觉：为什么越会复盘，越难察觉前提已死](https://hanshou101.github.io/#read/protective-belt)：科学哲学 × 情报分析学 × 认知心理学。一颗从未存在的行星，被追了 56 年。
-
-## 原声
-- 我是一个登山者。登山之前，兴致勃勃；登上峰顶之后，兴致缺缺。山头一熟就不晕了，热爱要一座一座换山。
-- 以前是【表：勤奋；里：聪明和智慧、天才】。现在是【表：勤奋、聪明和智慧和天才；里：更好的热爱和使用 AI】。 《表与里》2026-10-19
-- 在 AI 表征过剩的时代，回到此身、此刻、此事，亲自临在、亲自承担、亲自当真。所有人都穿着外骨骼，他卸下来，用肉身上台。 《活在当下》
-- 当强模型不降智时，冗余流程是拖累；降智了，宁愿切换模型也不赌一把。一车人里面，至少要有一个是清醒的。 《降智》
-- 人弄清原理：是什么、为什么、还有什么；『怎么做』这一维，留给 AI。 《三问》
-- 个人操作系统极易熵增，分形金字塔与分形上下文，都是用来控制熵的。 《熵值》
-- 按概率学，连续踩 100 个坑不可能一直失败；游戏与硬核工程是 200–500 个坑——踩过的坑，都是一劳永逸的。 《连续踩 100 个坑》
-- 《知元纪》不是一个文档库，是一套在跑的人生操作系统。驾驶舱不是比喻——仪表盘是我自己写的。
-
-## 工作室与朋友
-- 哥俩聊 AI：正在孵化，与拍档共创的早期 AI 实践与内容探索。
-- [小开 ALSKai](https://alskai.com/)：船舶工程师转跨境电商，又转成 AI Agent 创作者。133 篇长文、7 个开源工具、4 部代码与 AI 动画。
-- [Yanbo](https://yanbo.dev/)：五年剪辑师转独立开发，把个人站盖成了一栋像素大楼。
-- [Forrest](https://www.ilovebinglu.cn/)：开源加密远控 P2PCLI 的作者。
-- [Falcon · Cortex](https://www.yscopy.cn/)：摄影家兼独立开发者，死磕本地优先的个人数字大脑 Cortex。
-- [地瓜](https://digua.moe/)：写了十一年博客。开源作品有 ChatLab（5,700+ Stars）、CODE996、vue-danmaku。
-
-## 联络
+## 联系
 - 邮箱：yanchongwen101@163.com
 - GitHub：https://github.com/hanshou101

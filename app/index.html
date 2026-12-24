@@ -1,41 +1,258 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-tone="dark">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>严崇文 · 不做 AI，玩 AI</title>
-<meta name="description" content="严崇文，小严同学。古法全栈开发，古法全栈安全，维新派 AI 小学生，量化小学生。这行三个月一次改朝换代，我每次都在第一批。" />
-<link rel="canonical" href="https://hanshou101.github.io/" />
-<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-<link rel="alternate" type="text/plain" href="/llms.txt" title="给机器读的版本" />
-<meta name="theme-color" content="#17304F" />
-<meta name="author" content="严崇文" />
-<meta property="og:type" content="profile" />
-<meta property="og:locale" content="zh_CN" />
-<meta property="og:site_name" content="严崇文" />
-<meta property="og:url" content="https://hanshou101.github.io/" />
-<meta property="og:title" content="严崇文 · 不做 AI，玩 AI" />
-<meta property="og:description" content="一座由 2,764 次真实提交堆成的山，两把尺：一把量年，一把量夜。" />
-<meta property="og:image" content="https://hanshou101.github.io/og-card.jpg" />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="日出时分的雪山，山尖插在「不做 AI」和「玩 AI」两句话之间" />
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="严崇文 · 不做 AI，玩 AI" />
-<meta name="twitter:description" content="一座由 2,764 次真实提交堆成的山，两把尺：一把量年，一把量夜。" />
-<meta name="twitter:image" content="https://hanshou101.github.io/og-card.jpg" />
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"ProfilePage","dateModified":"2026-12-24","inLanguage":"zh-CN","url":"https://hanshou101.github.io/","mainEntity":{"@type":"Person","@id":"https://hanshou101.github.io/#me","name":"严崇文","alternateName":["小严同学","hanshou101"],"url":"https://hanshou101.github.io/","image":"https://hanshou101.github.io/og-card.jpg","email":"mailto:yanchongwen101@163.com","description":"古法全栈开发，古法全栈安全，维新派 AI 小学生，量化小学生。不做 AI，玩 AI。","sameAs":["https://github.com/hanshou101"],"knowsAbout":["全栈开发","代码审计","红蓝攻防","多代理协作","大模型评测","量化研究"]}}
-</script>
-<script>
-/* 有脚本才折叠条屏；六秒内应用没接管就全部展开，绝不把内容锁在里面 */
-(function(d){d.classList.add("js");setTimeout(function(){if(!("up" in d.dataset))d.classList.remove("js")},6000)})(document.documentElement);
-/* 套印开场：每次会话只演一遍；省流量或减少动态时不演。没有这段脚本，山也是印好的。 */
-(function(){try{var c=navigator.connection;if(!sessionStorage.getItem("ycw-intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&!(c&&c.saveData)&&!location.hash){document.documentElement.setAttribute("data-intro","");sessionStorage.setItem("ycw-intro","1")}}catch(e){}})();
-</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>严崇文 · 新火</title>
+<meta name="description" content="严崇文（小严同学）的个人网站。古法拉坯，新火烧成：五年半手写的 2,764 次提交转成一只瓶子，2,067 单夜里派给 AI 代理的活烧成它的火。">
+<meta name="author" content="严崇文（hanshou101）">
+<meta name="theme-color" content="#0b0a09">
+<link rel="canonical" href="https://hanshou101.github.io/">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="严崇文 · 新火">
+<meta property="og:title" content="严崇文：古法拉坯，新火烧成">
+<meta property="og:description" content="你手里的滚轮，就是陶轮。转下去，看一条提交曲线怎么成了器。">
+<meta property="og:url" content="https://hanshou101.github.io/">
+<meta property="og:image" content="https://hanshou101.github.io/og-card.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"严崇文","alternateName":["小严同学","hanshou101"],"url":"https://hanshou101.github.io/","email":"mailto:yanchongwen101@163.com","sameAs":["https://github.com/hanshou101"]}</script>
+<style>html{background:#0b0a09}</style>
+<link rel="stylesheet" href="/src/styles/main.css">
 </head>
 <body>
-<div id="root"><!--app-html--></div>
-<script type="module" src="/src/main.tsx"></script>
+<a class="skip" href="#depot-open">跳到库房（全部作品清单）</a>
+<canvas id="gl" aria-hidden="true"></canvas>
+<svg id="lead" aria-hidden="true"><path/><circle r="3"/></svg>
+<div id="tip" role="status" aria-hidden="true"></div>
+
+<header id="hud">
+  <a class="mark" href="#open" aria-label="严崇文，回到开头"><svg viewBox="0 0 20 34" aria-hidden="true"><path d="M5 1h10M5.6 1c.6 2.400 2.700 3 2.700 5 0 3.600-4.600 5-4.600 9.600 0 3 1 4 .6 6.600-.5 2.800-1.900 3.600-1.900 5.800 0 2.200 1.800 3 2.300 5h10.600c.5-2 2.300-2.800 2.300-5 0-2.200-1.400-3-1.900-5.800-.4-2.600.6-3.600.6-6.600 0-4.600-4.600-6-4.600-9.600 0-2 2.100-2.600 2.700-5"/></svg><span>严崇文</span></a>
+  <div class="tools">
+    <button id="btn-sound" type="button" aria-pressed="false"><i class="eq" aria-hidden="true"><b></b><b></b><b></b></i><span>声景 <em>关</em></span></button>
+    <button id="btn-auto" type="button" aria-pressed="false" title="空格键也行"><span>自己转</span></button>
+    <button id="depot-open" type="button"><span>库房</span></button>
+  </div>
+</header>
+<div id="intro" aria-hidden="true"><b></b><span></span></div>
+<div id="readout" aria-hidden="true"><b></b><span></span></div>
+<nav id="wheel" aria-label="章节">
+  <svg aria-hidden="true"><path/><circle r="2.500"/></svg>
+  <ol>
+    <li><a href="#throw">拉坯</a></li><li><a href="#fire">看火</a></li><li><a href="#reveal">开窑</a></li><li><a href="#w-radar">六件</a></li><li><a href="#break">碎</a></li><li><a href="#gold">金缮</a></li><li><a href="#tea">茶席</a></li><li><a href="#yours">你的盏</a></li><li><a href="#end">落款</a></li>
+  </ol>
+  <p id="wheel-note">这条线，是你</p>
+</nav>
+
+<main>
+<section id="open" data-s style="--vh:84">
+  <div class="beat hero" style="--p:0;--hold:0"><div class="pin"><div class="txt">
+    <h1><span>严</span><span>崇</span><span>文</span></h1>
+    <p class="lede">古法拉坯，新火烧成。</p>
+    <p class="who">古法全栈开发　古法全栈安全<br>维新派 AI 小学生　量化小学生<br><small>其实句句属实，甚至还过于谦虚。</small></p>
+    <p class="hint"><i aria-hidden="true"></i><span class="for-wheel">你手里的滚轮，就是陶轮。往下转。</span><span class="for-touch">手指往上推，就是在拉坯。</span></p>
+  </div></div></div>
+</section>
+
+<section id="throw" data-s style="--vh:460">
+  <div class="beat" style="--p:.012;--hold:16"><div class="pin"><div class="txt">
+    <h2>从一团泥开始。</h2>
+    <p>2020 年 12 月 17 日，我在一个仓库里提交了第一次。往后五年半，2,764 次，全是手写的。</p>
+    <p>把这条提交曲线竖起来，转一圈，就是这只瓶子。每次提交，都是同样大的一捏泥。</p>
+    <p class="note">瓶身是一条连着的螺旋，一圈是一周。<span class="for-wheel">按上去泥会凹，松开手，那些提交会把它推回来。</span><span class="for-touch">点一下泥会凹，那些提交会把它推回来。</span></p>
+  </div></div></div>
+  <div class="beat year" data-lead="0.091" style="--p:.13;--hold:18"><div class="pin"><div class="txt"><p class="yr">2021</p><p class="n"><b>460</b> 次</p><h3>工具与知识归拢</h3><p>自己用的工具自己写，前后写了 97 个。</p></div></div></div>
+  <div class="beat year" data-lead="0.236" style="--p:.262;--hold:24"><div class="pin"><div class="txt"><p class="yr">2022</p><p class="n"><b>841</b> 次</p><h3>审计工具链成型</h3><p>瓶子最鼓的地方。4 月 22 日那天，提交了 18 次。正则、AST、AST 加 QL，再到 AI，一套代码审计工具换了四代。</p></div></div></div>
+  <div class="beat year" data-lead="0.4226" style="--p:.41;--hold:22"><div class="pin"><div class="txt"><p class="yr">2023</p><p class="n"><b>592</b> 次</p><h3>接入 AI</h3><p>那几年还有另一份活：十五场国家级、省市级护网重保，至今没丢过一分，其中一场坐在裁判席上。</p></div></div></div>
+  <div class="beat year" data-lead="0.588" style="--p:.555;--hold:20"><div class="pin"><div class="txt"><p class="yr">2024</p><p class="n"><b>555</b> 次</p><h3>AI 平台化</h3><p>7 月 10 日，又一个 18 次。瓶子鼓了第二回。</p></div></div></div>
+  <div class="beat year" data-lead="0.754" style="--p:.695;--hold:16"><div class="pin"><div class="txt"><p class="yr">2025</p><p class="n"><b>277</b> 次</p><h3>转向表达与可视化</h3><p>手慢下来，瓶子开始收口。</p></div></div></div>
+  <div class="beat year" data-lead="0.905" style="--p:.805;--hold:12"><div class="pin"><div class="txt"><p class="yr">2026</p><p class="n"><b>29</b> 次</p><h3>到 7 月为止</h3><p>最细的地方，手停了。</p></div></div></div>
+  <div class="beat" data-lead="0.985" style="--p:.915;--hold:22"><div class="pin"><div class="txt">
+    <h2>8 月起，<br>口沿往外翻。</h2>
+    <p>活交给了一队 AI 代理，分在好几台机器上。五个月，2,067 单。</p>
+    <ol class="months" aria-label="每月任务单数"><li style="--n:323"><b>323</b>8 月</li><li style="--n:290"><b>290</b>9 月</li><li style="--n:269"><b>269</b>10 月</li><li style="--n:577"><b>577</b>11 月</li><li style="--n:608"><b>608</b>12 月</li></ol>
+    <p class="note">瓶身按提交数画，口沿按任务单数画，是两把尺子。12 月截至 24 日。</p>
+  </div></div></div>
+</section>
+
+<section id="seal" data-s style="--vh:120">
+  <div class="beat" style="--p:.12;--hold:34"><div class="pin"><div class="txt">
+    <p class="say">景德镇有句老话：</p>
+    <h2>三分做，七分烧。</h2>
+  </div></div></div>
+</section>
+
+<section id="fire" data-s style="--vh:330">
+  <div class="beat" style="--p:.02;--hold:44"><div class="pin"><div class="txt">
+    <p class="clock">23:00</p>
+    <h2>封窑，睡觉。</h2>
+    <p>一天里数这个钟头派出去的活最多，224 单。我把坯送进去，门砌上，只留一个看火孔。</p>
+  </div></div></div>
+  <div class="beat" style="--p:.345;--hold:34"><div class="pin"><div class="txt">
+    <h2>二十四个火口，一个钟头一个。</h2>
+    <p>活是几点派的，火就在几点的口子上烧。火苗多高，那个钟头就有多少单。</p>
+  </div></div></div>
+  <div class="beat" style="--p:.585;--hold:46"><div class="pin"><div class="txt">
+    <p class="clock">03:00</p>
+    <h2>176 单。窑里没有人。</h2>
+    <p>23 点那座尖峰是我交的棒，3 点这座是它们自己接着干出来的。</p>
+  </div></div></div>
+  <div class="beat" style="--p:.83;--hold:26"><div class="pin"><div class="txt">
+    <h2>人睡了，火没睡。</h2>
+    <p>凌晨两点到八点，350 单，占 16.9%。2,067 单里有 1,679 单已经做完，或者在等我评审。</p>
+  </div></div></div>
+  <span class="flame-tag" id="tag23" aria-hidden="true"><b>23:00</b>224 单</span><span class="flame-tag" id="tag03" aria-hidden="true"><b>03:00</b>176 单</span>
+</section>
+
+<section id="reveal" data-s style="--vh:270">
+  <div class="beat center" style="--p:.055;--hold:12"><div class="pin"><div class="txt"><p class="say">天亮了。</p></div></div></div>
+  <div class="beat verse" style="--p:.27;--hold:24"><div class="pin"><div class="txt"><p>雨过天青云破处</p><p>这般颜色做将来</p></div></div></div>
+  <div class="beat big" style="--p:.545;--hold:34"><div class="pin"><div class="txt">
+    <h2>不做 AI，<br>玩 AI。</h2>
+    <p>这行三个月一次改朝换代，我每次都在第一批。</p>
+  </div></div></div>
+  <div class="beat" style="--p:.79;--hold:20"><div class="pin"><div class="txt">
+    <h2>听，釉在开片。</h2>
+    <p>拉坯的手艺，如今谁都能租到。我留着的是看火的眼睛：十年写代码，五年红蓝攻防，AI 吐出来的东西，一眼看得出是好是坏。</p>
+    <p>在人人都能生产的时代，评审权比生产权贵。</p>
+  </div></div></div>
+</section>
+
+<section id="w-radar" class="work" data-s style="--vh:150">
+  <div class="beat" style="--p:.17;--hold:78"><div class="pin"><div class="txt">
+    <p class="ware">曜变天目盏</p>
+    <h2>降智雷达</h2>
+    <p>大模型会悄悄变笨，厂家不一定告诉你。每天一套换了参数的考卷，背题没用；标准答案在本地算好，把回复贴进来就能验伤，还能让两个模型同题对打。</p>
+    <p class="play" id="play-radar"><span>盏里十七颗星，是十七个查降智的监测站。有一颗刚刚暗了，点它。</span></p>
+    <p class="go"><a href="https://anti-ota-bench.vercel.app/" target="_blank" rel="noopener noreferrer">去测一测</a><small>v6.0　2026.12　React 19 与 Convex</small></p>
+  </div></div></div>
+</section>
+<section id="w-biluo" class="work flip" data-s style="--vh:160">
+  <div class="beat" style="--p:.17;--hold:88"><div class="pin"><div class="txt">
+    <p class="ware">青花诗文方瓶</p>
+    <h2>笔落方块</h2>
+    <p>一句古诗，落成一盘俄罗斯方块。数一个字的笔画，除以七，余几就落哪一块，口诀是「一一一二二二四」。2024 年 6 月 10 日想出来的规则。</p>
+    <div class="play" id="play-biluo"><span class="chars" role="group" aria-label="点一个字，落一块"></span><span class="res">点一个字，落一块。</span></div>
+    <p>还有一种玩法叫「游心」：闭上眼，五根弦报盘面，听着就能下。</p>
+    <p class="go"><a href="https://hanshou101.github.io/biluo/" target="_blank" rel="noopener noreferrer">去落一句诗</a><small>2026.11</small></p>
+  </div></div></div>
+</section>
+<section id="w-hekaya" class="work" data-s style="--vh:150">
+  <div class="beat" style="--p:.17;--hold:78"><div class="pin"><div class="txt">
+    <p class="ware">孔雀蓝走马杯</p>
+    <h2>HekayaTV <span lang="ar" dir="rtl">حكاية</span></h2>
+    <p>حكاية 是阿拉伯语的「故事」。大约五千年前，有人在波斯的陶杯上画了五只羊，杯子一转，羊就跳起来吃树叶。</p>
+    <p>做中东短剧的工作台，正好从这只杯子讲起：剧本、分镜、3D 导演台、方言配音、逐国合规预检，一条线走完。</p>
+    <p class="play"><span>转得越快，羊跳得越欢。</span></p>
+    <p class="go"><a href="https://hanshou101.github.io/hekaya/" target="_blank" rel="noopener noreferrer">进工作台</a><small>2026.07　八条路由，全静态</small></p>
+  </div></div></div>
+</section>
+<section id="w-wind" class="work flip" data-s style="--vh:160">
+  <div class="beat" style="--p:.17;--hold:88"><div class="pin"><div class="txt">
+    <p class="ware">粉彩天球瓶</p>
+    <h2>风经过的地方</h2>
+    <p>一分钟的春天，没用一张图，全是代码画的：18 个 Python 文件，89.5 KB。</p>
+    <p class="credit">画的人是周同学。原提示词与动画代码：<br>LINUX DO #3349216 · Cat3795（周同学）</p>
+    <p>我做的是拆：读完源码，在 Apple M4 上重新跑通，再做成一座能动手的解剖展馆。六段镜头，一层一层拉开看。</p>
+    <p class="go"><a href="https://wind-passes-by-code2video.vercel.app/" target="_blank" rel="noopener noreferrer">进展馆</a><small>48 kHz 钢琴原声也在里面</small></p>
+  </div></div></div>
+</section>
+<section id="w-nights" class="work" data-s style="--vh:160">
+  <div class="beat" style="--p:.17;--hold:88"><div class="pin"><div class="txt">
+    <p class="ware">玲珑碗</p>
+    <h2>《25°》</h2>
+    <p>碗上每一个眼，是开罗一个热得睡不着的夜。</p>
+    <p class="nights" aria-live="polite"><span><b id="n-year">1976</b> 年</span><span><b id="n-count">0</b> 夜</span></p>
+    <p>数据取自 NOAA 五十年的气象观测，一共画了 22 座城市，中英双语，0.29 MB 手写 SVG。投给 The Pudding Cup 2026 的数据故事。</p>
+  </div></div></div>
+</section>
+<section id="w-omni" class="work flip" data-s style="--vh:160">
+  <div class="beat" style="--p:.17;--hold:88"><div class="pin"><div class="txt">
+    <p class="ware">秘色八棱瓶</p>
+    <h2>万能助手</h2>
+    <p>从上往下看，它是一只八方向的轮盘。在 Windows 上按住右键，八个动作围着指针弹出来，往哪边拖就做哪件事。</p>
+    <p>Rust 加 Tauri 写的原生面板，Obsidian 里还有个兄弟插件，两边互不绑死。</p>
+    <p class="go"><a href="https://github.com/hanshou101/omni-assistant-win" target="_blank" rel="noopener noreferrer">看仓库</a><small>v0.2.5　开源</small></p>
+  </div></div></div>
+  <ol id="radial" aria-hidden="true"><li>Google AI</li><li>补充提问</li><li>不贰过</li><li>收件箱</li><li>双引擎</li><li>纯网页</li><li>吸框贴图</li><li>更多</li></ol>
+</section>
+
+<section id="break" data-s style="--vh:290">
+  <div class="beat hit" style="--p:.14;--hold:14"><div class="pin"><div class="txt"><h2>每天，我让 AI 拿一部老书来砸我。</h2></div></div></div>
+  <div class="beat hit" style="--p:.285;--hold:12"><div class="pin"><div class="txt"><p class="yr">1921</p><p class="by">奈特</p><h3>算得出来的风险，挣不到钱。</h3></div></div></div>
+  <div class="beat hit" style="--p:.435;--hold:12"><div class="pin"><div class="txt"><p class="yr">1998</p><p class="by">斯科特</p><h3>看得越清楚，崩得越狠。</h3></div></div></div>
+  <div class="beat hit" style="--p:.585;--hold:12"><div class="pin"><div class="txt"><p class="yr">1975</p><p class="by">扎哈维</p><h3>省力的东西，没人信。</h3></div></div></div>
+  <div class="beat hit" style="--p:.745;--hold:10"><div class="pin"><div class="txt"><p class="yr">1970</p><p class="by">拉卡托斯</p><h3>越会复盘，越看不见前提已经死了。</h3></div></div></div>
+</section>
+<section id="shards" data-s style="--vh:170">
+  <div class="beat foot" style="--p:.30;--hold:70"><div class="pin"><div class="txt">
+    <h2>有三片，我没捡。</h2>
+    <p>一项能力的现值 = 0，当一个新手加 AI 在一个下午内能复现它；能力半衰期约三个月。</p>
+  </div></div></div>
+  <div class="shard-tag" data-i="0"><b>一周交付一整套 SaaS</b><span>2025.12 烧成</span><em>2026.03 归零</em></div>
+  <div class="shard-tag" data-i="1"><b>六小时，两千道题，四百页识别</b><span>2025.03 烧成</span><em>2025.09 归零</em></div>
+  <div class="shard-tag" data-i="2"><b>Codex.app 的 fast 模式补丁</b><span>2026.03 烧成</span><em>2026.08 归零</em><a href="https://github.com/hanshou101/codex-fast-patch-kit" target="_blank" rel="noopener noreferrer">仓库还在</a></div>
+</section>
+<section id="gold" data-s style="--vh:430">
+  <div class="beat foot" style="--p:.125;--hold:42"><div class="pin"><div class="txt"><h2>剩下的，用金补上。</h2><p>这四下是真疼。每一道金线，是一篇长文，和我自己写的一段自省。</p></div></div></div>
+  <div class="beat seam" style="--p:.365;--hold:26"><div class="pin"><div class="txt"><p class="ware">第一道</p><h2>从「最强解题手」到「造尺者」</h2><blockquote>在别人写好的评分表里刷到满分，终究只是在替别人的尺子打工。</blockquote><p class="go"><button type="button" data-read="0">读全文</button><small>制度经济学　约 9 分钟</small></p></div></div></div>
+  <div class="beat seam" style="--p:.515;--hold:26"><div class="pin"><div class="txt"><p class="ware">第二道</p><h2>清晰化的陷阱</h2><blockquote>每踩一次坑就往提示词或流程里叠一条补丁，最后系统会像普鲁士单一云杉林一样失去灵气。</blockquote><p class="go"><button type="button" data-read="1">读全文</button><small>森林生态学与控制论　约 11 分钟</small></p></div></div></div>
+  <div class="beat seam" style="--p:.665;--hold:26"><div class="pin"><div class="txt"><p class="ware">第三道</p><h2>廉价的诅咒</h2><blockquote>在任何人五分钟都能生成精美落地页的时代，丝滑本身不再值钱。</blockquote><p class="go"><button type="button" data-read="2">读全文</button><small>演化生物学与信号博弈　约 10 分钟</small></p></div></div></div>
+  <div class="beat seam" style="--p:.815;--hold:22"><div class="pin"><div class="txt"><p class="ware">第四道</p><h2>保护带的幻觉</h2><blockquote>连修三轮只解释过去、撞不出意外正反馈，就停机换假设。</blockquote><p class="go"><button type="button" data-read="3">读全文</button><small>科学哲学与情报分析　约 10 分钟</small></p></div></div></div>
+</section>
+
+<section id="tea" data-s style="--vh:470">
+  <div class="beat" style="--p:.015;--hold:24"><div class="pin"><div class="txt"><h2>踩过的坑，<br>都是一劳永逸的。</h2><p>这是我《不贰过》里的一条，那本子记到第五十九条了。</p></div></div></div>
+  <div class="beat friend" style="--p:.185;--hold:26"><div class="pin"><div class="txt"><p class="ware">橘釉圆盏</p><h2>小开 ALSKai</h2><p>船舶工程师出身，转去做跨境电商，现在和 Agent 搭伙写文章、拍代码动画。GPT-6 发布夜那篇实测长稿，我也在场出了力。这座站重烧一遍，就是被他的站逼的。</p><p class="go"><a href="https://alskai.com/" target="_blank" rel="noopener noreferrer">alskai.com</a></p></div></div></div>
+  <div class="beat friend" style="--p:.325;--hold:26"><div class="pin"><div class="txt"><p class="ware">玳瑁撇口盏</p><h2>Yanbo</h2><p>剪了五年片子，转做独立开发。我手边的好工具多半是他推荐的。他站里二楼的橘猫画框，装着写给我的一封千字长信，说我「自称小学生，却把硬骨头啃透、把善意留给朋友的同行者」，也说我的主页「偶尔落了灰」。这回擦过了。</p><p class="go"><a href="https://yanbo.dev/" target="_blank" rel="noopener noreferrer">yanbo.dev</a></p></div></div></div>
+  <div class="beat friend" style="--p:.46;--hold:26"><div class="pin"><div class="txt"><p class="ware">梅子青斗笠盏</p><h2>Forrest</h2><p>开源加密远控 P2PCLI 的作者，在友链里给我贴的标签是「登山者」。我是共创者：三波打磨，公开合入 16 个 PR，还一起拍了支 34 秒的纯代码宣传片。</p><p class="go"><a href="https://www.ilovebinglu.cn/" target="_blank" rel="noopener noreferrer">ilovebinglu.cn</a><a href="https://github.com/ILoveBingLu/P2PCLI" target="_blank" rel="noopener noreferrer">P2PCLI</a></p></div></div></div>
+  <div class="beat friend" style="--p:.595;--hold:26"><div class="pin"><div class="txt"><p class="ware">油滴直筒盏</p><h2>Falcon · Cortex</h2><p>摄影家，也写代码，死磕一个本地优先的数字大脑，就叫 Cortex。我给它做过深度安全审计，也通宵打通过 Windows；他借过我一台新加坡的机器，很大方。</p><p class="go"><a href="https://www.yscopy.cn/" target="_blank" rel="noopener noreferrer">yscopy.cn</a></p></div></div></div>
+  <div class="beat friend" style="--p:.73;--hold:26"><div class="pin"><div class="txt"><p class="ware">紫金鼓腹盏</p><h2>地瓜</h2><p>ChatLab、CODE996、vue-danmaku 的作者，写了十一年博客，身上有早期互联网那股纯粹的极客气。</p><p class="go"><a href="https://digua.moe/" target="_blank" rel="noopener noreferrer">digua.moe</a></p></div></div></div>
+  <div class="beat" style="--p:.912;--hold:20"><div class="pin"><div class="txt"><h2>还空着一个位子。</h2></div></div></div>
+</section>
+
+<section id="yours" data-s style="--vh:230">
+  <div class="beat" style="--p:.10;--hold:44"><div class="pin"><div class="txt"><h2>右边那条线，是你。</h2><p>从进门起它就在画：你在哪儿待得久，它就在哪儿鼓出来。现在，转起来。</p></div></div></div>
+  <div class="beat" style="--p:.60;--hold:32"><div class="pin"><div class="txt"><h2>你来了 <b id="stay">一会儿</b>，<br>拉成了这只盏。</h2><p id="glaze-note">天光正好，给你上了天青。</p></div></div></div>
+</section>
+<section id="sign" data-s style="--vh:150">
+  <div class="beat" style="--p:.10;--hold:92"><div class="pin"><div class="txt">
+    <h2>翻过来，落个款。</h2>
+    <form id="gb" autocomplete="off" novalidate>
+      <p class="pad-hint">在盏底写几笔，或者只留个名字。<button type="button" id="sig-clear">擦掉</button></p>
+      <label><span>怎么称呼</span><input name="nickname" maxlength="24" placeholder="不写也行"></label>
+      <label><span>留句话</span><textarea name="message" maxlength="280" rows="2" required placeholder="两个字起"></textarea></label>
+      <label><span>你的网站</span><input name="website" type="url" maxlength="120" placeholder="https://" inputmode="url"></label>
+      <input class="hp" name="hp" tabindex="-1" aria-hidden="true">
+      <p class="acts"><button type="submit" class="pri">留在这一窑</button><button type="button" id="take">带走这只盏</button></p>
+      <p id="gb-state" role="status"></p>
+    </form>
+  </div></div></div>
+</section>
+<section id="end" data-s style="--vh:200">
+  <div class="beat last" style="--p:.26"><div class="pin"><div class="txt">
+    <h2>高的那只，我转了六年。<br>矮的那只，你转了<b id="stay2">一会儿</b>。</h2>
+    <ul class="find">
+      <li><a href="mailto:yanchongwen101@163.com">yanchongwen101@163.com</a></li>
+      <li><a href="https://github.com/hanshou101" target="_blank" rel="noopener noreferrer">github.com/hanshou101</a></li>
+      <li><button type="button" id="tel">点一下，念电话给你</button></li>
+    </ul>
+    <p class="feed"><button type="button" id="like"><i aria-hidden="true"></i><span>再添一把火</span></button><small id="stats"></small></p>
+  </div></div></div>
+  <p class="coda" aria-hidden="true">诗酒趁年华</p>
+  <footer>
+    <div id="guests" hidden><h3>先来的客人</h3><ul></ul></div>
+    <p>《周礼》说「四时变国火」，古人每季换一次火，我每季重烧一窑。这一窑有效期至 <b>2027.03</b>，过期就砸了重来。</p>
+    <p class="colophon">丙午冬　第三窑　烧窑 Claude Opus 5.6　看火 严崇文</p>
+  </footer>
+</section>
+</main>
+
+<div id="depot" class="sheet" role="dialog" aria-modal="true" aria-label="库房" hidden></div>
+<div id="reader" class="sheet" role="dialog" aria-modal="true" aria-label="长文" hidden></div>
+<noscript><p class="nojs">这座站是用代码现烧的，需要打开 JavaScript。直接找我：yanchongwen101@163.com，或 github.com/hanshou101。</p></noscript>
+<script type="module" src="/src/main.ts"></script>
 </body>
 </html>

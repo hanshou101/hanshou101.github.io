@@ -1,32 +1,21 @@
 {
-  "name": "ycw-profile-site",
-  "version": "2.0.0",
+  "name": "ycw-xinhuo",
   "private": true,
+  "version": "3.0.0",
   "type": "module",
+  "description": "《新火》 · 严崇文个人站",
   "scripts": {
-    "dev": "node scripts/build-articles.mjs && vite",
-    "articles": "node scripts/build-articles.mjs",
+    "data": "node scripts/build-data.mjs && node scripts/build-articles.mjs",
+    "fonts": "node scripts/build-fonts.mjs",
+    "dev": "vite --port 5173 --strictPort",
     "typecheck": "tsc --noEmit",
-    "build": "node scripts/build-articles.mjs && node scripts/build-geo.mjs && vite build && vite build --ssr src/entry-server.tsx --outDir .ssr && node scripts/prerender.mjs && node scripts/check-dist.mjs --full",
-    "check": "node scripts/check-dist.mjs",
-    "check:full": "node scripts/check-dist.mjs --full",
-    "preview": "vite preview",
-    "fonts": "node scripts/collect-chars.mjs && scripts/.venv/bin/python scripts/build_fonts.py",
-    "tools": "python3 -m venv --system-site-packages scripts/.venv && scripts/.venv/bin/pip install -q fonttools brotli pillow numpy playwright",
-    "verify": "scripts/.venv/bin/python scripts/tests/all.py",
-    "plates": "scripts/.venv/bin/python scripts/shoot_plates.py"
-  },
-  "dependencies": {
-    "react": "^19.2.8",
-    "react-dom": "^19.2.8"
+    "build": "vite build",
+    "preview": "vite preview --port 4173 --strictPort"
   },
   "devDependencies": {
-    "@types/node": "^24.0.0",
-    "@types/react": "^19.2.18",
-    "@types/react-dom": "^19.2.4",
-    "@vitejs/plugin-react": "^4.7.0",
-    "marked": "^16.0.0",
-    "typescript": "^7.0.2",
-    "vite": "^5.4.21"
+    "marked": "^18.4.4",
+    "subset-font": "^2.10.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
   }
 }

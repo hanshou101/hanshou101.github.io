@@ -1,0 +1,1 @@
+self.onmessage=async e=>{let{id:t,url:n,body:r,post:i,ms:a}=e.data,o=new AbortController,s=setTimeout(()=>o.abort(),a),c=null;try{c=await(await fetch(n,{method:i?`POST`:`GET`,headers:r===void 0?void 0:{"Content-Type":`application/json`},body:r===void 0?void 0:JSON.stringify(r),signal:o.signal,credentials:`omit`})).json()}catch{c=null}clearTimeout(s),self.postMessage({id:t,r:c})};

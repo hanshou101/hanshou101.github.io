@@ -1,0 +1,1 @@
+export interface Sound { on: boolean; toggle(): Promise<boolean>; update(S: number, dt: number, o: { vel: number; fly: number; hour: number; intro: number }): void; hit(kind: string, v?: number, p?: number): void; duck(on: boolean): void; level(): number }
