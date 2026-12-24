@@ -1,25 +1,41 @@
-<!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark">
+<!doctype html>
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>严崇文 · AI 大玩家</title>
-<meta name="description" content="不做 AI，玩 AI。这行三个月一次改朝换代，我每次都在第一批。" />
-<meta property="og:title" content="严崇文 · AI 大玩家" />
-<meta property="og:description" content="AI 能在一个下午复制我的任何一项技能，但复制不了这八年。" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>严崇文 · 不做 AI，玩 AI</title>
+<meta name="description" content="严崇文，小严同学。古法全栈开发，古法全栈安全，维新派 AI 小学生，量化小学生。这行三个月一次改朝换代，我每次都在第一批。" />
+<link rel="canonical" href="https://hanshou101.github.io/" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="alternate" type="text/plain" href="/llms.txt" title="给机器读的版本" />
+<meta name="theme-color" content="#17304F" />
+<meta name="author" content="严崇文" />
 <meta property="og:type" content="profile" />
+<meta property="og:locale" content="zh_CN" />
+<meta property="og:site_name" content="严崇文" />
+<meta property="og:url" content="https://hanshou101.github.io/" />
+<meta property="og:title" content="严崇文 · 不做 AI，玩 AI" />
+<meta property="og:description" content="一座由 2,764 次真实提交堆成的山，两把尺：一把量年，一把量夜。" />
+<meta property="og:image" content="https://hanshou101.github.io/og-card.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content="日出时分的雪山，山尖插在「不做 AI」和「玩 AI」两句话之间" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="严崇文 · 不做 AI，玩 AI" />
+<meta name="twitter:description" content="一座由 2,764 次真实提交堆成的山，两把尺：一把量年，一把量夜。" />
+<meta name="twitter:image" content="https://hanshou101.github.io/og-card.jpg" />
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfilePage","dateModified":"2026-12-24","inLanguage":"zh-CN","url":"https://hanshou101.github.io/","mainEntity":{"@type":"Person","@id":"https://hanshou101.github.io/#me","name":"严崇文","alternateName":["小严同学","hanshou101"],"url":"https://hanshou101.github.io/","image":"https://hanshou101.github.io/og-card.jpg","email":"mailto:yanchongwen101@163.com","description":"古法全栈开发，古法全栈安全，维新派 AI 小学生，量化小学生。不做 AI，玩 AI。","sameAs":["https://github.com/hanshou101"],"knowsAbout":["全栈开发","代码审计","红蓝攻防","多代理协作","大模型评测","量化研究"]}}
+</script>
 <script>
-  (function () {
-    var r = document.documentElement, k = "ycw-theme", s = null;
-    try { s = localStorage.getItem(k); } catch (e) {}
-    if (s) r.setAttribute("data-theme", s);
-    else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches)
-      r.setAttribute("data-theme", "light");
-  })();
+/* 有脚本才折叠条屏；六秒内应用没接管就全部展开，绝不把内容锁在里面 */
+(function(d){d.classList.add("js");setTimeout(function(){if(!("up" in d.dataset))d.classList.remove("js")},6000)})(document.documentElement);
+/* 套印开场：每次会话只演一遍；省流量或减少动态时不演。没有这段脚本，山也是印好的。 */
+(function(){try{var c=navigator.connection;if(!sessionStorage.getItem("ycw-intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&!(c&&c.saveData)&&!location.hash){document.documentElement.setAttribute("data-intro","");sessionStorage.setItem("ycw-intro","1")}}catch(e){}})();
 </script>
 </head>
 <body>
-<div id="root"></div>
+<div id="root"><!--app-html--></div>
 <script type="module" src="/src/main.tsx"></script>
 </body>
 </html>

@@ -1,0 +1,61 @@
+/* 天色脚本：每段的底色就是那个钟点的天色 */
+.sec{position:relative;padding:clamp(76px,9.4vw,150px) var(--gutter);color:var(--fg);background:var(--sky)}
+.sec h2{font:400 clamp(42px,5.4vw,92px)/1.16 var(--knife);color:var(--hd);letter-spacing:-.01em}
+.sec-clock{font-size:15px;margin-bottom:14px;color:var(--fg)}
+.sec-clock span{font-variant-numeric:tabular-nums}
+.lede{max-width:38em;margin-top:clamp(18px,1.9vw,30px)}
+[data-sec=works]{--bar:#E4ECE8;--sky:linear-gradient(#E3B7A9,#F0DFD5 150px,#E4ECE8 420px);--hd:var(--shiqing);--fg:var(--shiqing);--fg2:var(--shiqing-2);--line:#17304F40}
+[data-sec=gear]{--bar:#CFE0DA;--sky:linear-gradient(#E4ECE8,#CFE0DA);--hd:var(--shiqing);--fg:var(--shiqing);--fg2:var(--shiqing-2);--line:#17304F40}
+[data-sec=tables]{--bar:#1F5E55;--sky:linear-gradient(#1F5E55,#1B554D);--hd:#F3EBDD;--fg:#CFE3DC;--fg2:#CFE3DC;--line:#CFE3DC55}
+[data-sec=years]{--bar:#3B3A60;--sky:linear-gradient(#3B3A60,#6E6189 88%,#6E6189);--hd:#F6E4DC;--fg:#F6E4DC;--fg2:#F6E4DC;--line:#F6E4DC55}
+[data-sec=sunset]{--bar:#5E3350;--sky:linear-gradient(#6E6189,#7A4058 170px,#4B2A49);--hd:#F8E3D8;--fg:#EBCFCB;--fg2:#EBCFCB;--line:#EBCFCB55}
+[data-sec=study]{--bar:#2B2747;--sky:linear-gradient(#2B2747,#17304F);--hd:#F4E9DA;--fg:#C9D6E4;--fg2:#C9D6E4;--line:#C9D6E455}
+[data-sec=night]{--bar:#0A1626;--sky:linear-gradient(#0A1626,#1B3850);--hd:#F4E9DA;--fg:#C9DAE1;--fg2:#A9C3CE;--line:#C9DAE155}
+[data-sec=lines]{--bar:#10233A;--sky:linear-gradient(#1B3850,#10233A);--hd:#F4E9DA;--fg:#C9DAE1;--fg2:#A9C3CE;--line:#C9DAE155}
+[data-sec=rope]{--bar:#1E3450;--sky:linear-gradient(#10233A,#3A5478);--hd:#F4E9DA;--fg:#D6E1EA;--fg2:#D6E1EA;--line:#D6E1EA55}
+[data-sec=summit]{--bar:#3A5478;--sky:linear-gradient(#3A5478,#40597C 82%,#8D7F96 94%,#DE9A8E);--hd:#FFF3E8;--fg:#FFF3E8;--fg2:#FFF3E8;--line:#FFF3E855}
+[data-sec=works]{padding-top:clamp(150px,15vw,230px)}
+[data-sec=sunset]{padding-top:clamp(190px,16vw,250px)}
+[data-sec=summit]{padding-bottom:clamp(170px,16vw,250px)}
+/* 页脚接回首屏的雾，一天首尾相接 */
+.foot{color:var(--shiqing);font-size:15px;--ring:var(--zhu-deep)}
+.foot nav{display:flex;flex-wrap:wrap;gap:0 26px;margin:18px 0}
+.foot nav a{display:inline-flex;align-items:center;min-height:44px}
+.foot .late{color:var(--zhu-deep)}
+/* 天色尺：翻过首屏才出现 */
+.ruler{position:fixed;z-index:40;right:0;top:50%;width:44px;height:min(62vh,600px);translate:0 -50%;color:var(--xue);transform:translateX(56px);transition:transform .45s var(--ease)}
+.ruler[data-on]{transform:none}
+@media (min-width:1200px){.ruler [data-tone=light]{color:var(--shiqing)}}
+/* 渐变和雾没有清楚的边，用一块看不见的 .ground 登记这一片是浅底还是深底，天色尺据此换墨 */
+.ground{position:absolute;left:0;right:0;pointer-events:none}
+.ruler-map{position:absolute;right:0;bottom:calc(100% + 6px);min-width:44px;min-height:44px;font-size:13px;font-weight:600}
+.ruler-map:hover{text-decoration:underline}
+.ruler-body{position:absolute;inset:0}
+.ruler svg{position:absolute;right:0;top:0;width:40px;height:100%}
+.ruler li{position:absolute;right:0;height:0;display:flex;align-items:center;justify-content:flex-end}
+.ruler li a{display:flex;align-items:center;gap:.6em;min-height:26px;padding-right:44px;font-size:13px;line-height:1;white-space:nowrap;text-decoration:none;clip-path:inset(0 0 0 100%);transition:clip-path .28s var(--ease)}
+.ruler li a span{font-variant-numeric:tabular-nums}
+.ruler li a:focus-visible,.ruler li a[aria-current]:focus-visible{clip-path:none}
+.ruler li a:hover{text-decoration:underline;text-decoration-thickness:2px}
+.ruler li a[aria-current]{font-weight:600}
+@media (hover:hover){.ruler:hover{width:150px}.ruler:hover li a{clip-path:inset(0)}
+.ruler::before{content:"";position:absolute;inset:-56px 0 -24px -14px;background:var(--panel,#17304F);clip-path:inset(0 0 0 100%);transition:clip-path .28s var(--ease)}
+.ruler:hover::before{clip-path:inset(0)}.ruler:hover [data-tone]{color:var(--xue)}}
+.ruler-lamp{position:absolute;right:24px;width:13px;height:13px;border-radius:50%;background:var(--deng);translate:0 -50%;outline:2px solid var(--shiqing)}
+@media (max-width:1199px){.ruler{height:auto;top:auto;bottom:18px;right:16px;width:auto;translate:none;transform:translateY(90px)}.ruler-body{display:none}.ruler-map{position:static;background:var(--shiqing);color:var(--xue);min-width:64px;min-height:48px;font-size:15px;outline:1.5px solid #FCE9DC66}}
+/* 目录路线图 */
+.routemap{width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;background:var(--shiqing);color:var(--xue);overscroll-behavior:contain}
+.routemap::backdrop{background:var(--shiqing)}
+.routemap-in{min-height:100%;padding:clamp(22px,4.4svh,48px) var(--gutter);display:flex;flex-direction:column;justify-content:center}
+.routemap header{display:grid;grid-template-columns:auto 1fr auto;gap:0 clamp(24px,4vw,64px);align-items:end;margin-bottom:clamp(14px,2.6svh,30px)}
+.routemap h2{font:400 clamp(38px,4.4vw,68px)/1.1 var(--knife)}
+.routemap header p{font-size:15px;line-height:1.6}
+.routemap header button{min-width:72px;min-height:46px;background:var(--deng);color:var(--shiqing);font-weight:600}
+.routemap li a{display:grid;grid-template-columns:72px minmax(0,1fr) minmax(0,1.1fr);gap:0 24px;align-items:baseline;border-top:1.5px solid #FCE9DC3D;padding:clamp(6px,1.05svh,13px) 0;text-decoration:none}
+.routemap li a:hover,.routemap li a:focus-visible{background:var(--xue);color:var(--shiqing)}
+.routemap .clock{font-size:15px;font-variant-numeric:tabular-nums;padding-left:4px}
+.routemap b{font:400 clamp(21px,2.1vw,32px)/1.3 var(--knife)}
+.routemap .brief{font-size:15px}
+.routemap-go{border-top:1.5px solid #FCE9DC3D;padding-top:14px;display:flex;flex-wrap:wrap;gap:0 22px;align-items:center;font-size:15px}
+.routemap-go a{display:inline-flex;align-items:center;min-height:44px}
+@media (max-width:899px){.routemap-in{justify-content:flex-start}.routemap header{grid-template-columns:1fr auto}.routemap header p{grid-column:1/-1;grid-row:2;margin-top:8px;font-size:14px}.routemap li a{grid-template-columns:52px minmax(0,1fr);gap:0 10px;min-height:44px;align-items:center}.routemap .brief{display:none}}

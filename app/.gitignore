@@ -1,2 +1,7 @@
 node_modules/
 dist-site/
+.ssr/
+__pycache__/
+scripts/.venv/
+scripts/.cache/
+scripts/fonts-src/

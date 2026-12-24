@@ -1,0 +1,61 @@
+/* 首屏。文字只放两处：上方蓝区用雪色，下方雾区用石青 */
+.hero{
+  --h1:min(12.8vw,22svh);--top:19svh;
+  position:relative;isolation:isolate;overflow:hidden;height:100svh;min-height:640px;max-height:1240px;color:var(--xue);
+  background:linear-gradient(#17304F,#1F3A5C 20%,#50658A 46%,#6F7391 56%,#DE9A8E 64%,#E3B7A9 76%);
+}
+.hero-sky{position:absolute;inset:0;width:100%;height:100%;z-index:-3}
+.hero-title{position:absolute;z-index:-2;left:var(--gutter);right:var(--gutter);top:var(--top);display:flex;justify-content:space-between}
+.hero-title svg{height:var(--h1);width:auto;max-width:none}
+.hero-title .tall{display:none}
+.hero-scene{position:absolute;inset:-10px;z-index:-1;transform:translate3d(calc(var(--px,0) * -14px),calc(var(--py,0) * -8px),0)}
+.plate,.plate img{position:absolute;inset:0;width:100%;height:100%}
+.plate img{object-fit:cover;object-position:56% 6%}
+/* 套印：四块版从错位处依次压到位 */
+[data-intro] .hero .plate{animation:press .5s var(--ease) calc(.12s + (var(--i) - 1) * .32s) both}
+@keyframes press{from{clip-path:inset(0 100% 0 0);transform:translate(8px,-5px)}60%{clip-path:inset(0 0 0 0)}to{clip-path:inset(0 0 0 0);transform:none}}
+.hero-top{position:absolute;left:var(--gutter);right:var(--gutter);top:clamp(18px,3.2svh,34px);display:flex;align-items:center;gap:20px;font-size:15px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;min-height:44px}
+.brand .mark{height:28px;width:auto}
+.brand svg:last-child{height:25px;width:auto}
+.hero-top nav{margin-left:auto;display:flex;gap:clamp(18px,2.1vw,32px)}
+.hero-top nav a,.map-link{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.hero-top nav a:hover,.map-link:hover{text-decoration:underline;text-decoration-thickness:2px}
+.map-link{padding:0 16px;margin-right:-16px}
+.expiry{font-size:14px}
+.late{color:var(--deng);font-weight:600}
+.hero-sub,.hero-hint{white-space:nowrap;position:absolute;top:calc(var(--top) + var(--h1) + 20px)}
+.hero-sub{left:calc(var(--gutter) + 4px);font-size:clamp(17px,1.32vw,24px);line-height:1.7}
+.hero-hint{right:calc(var(--gutter) + 2px);text-align:right;font-size:15px;line-height:1.7}
+.hero-foot{position:absolute;left:var(--gutter);right:var(--gutter);bottom:clamp(22px,3.8svh,44px);color:var(--shiqing);display:grid;grid-template-columns:minmax(250px,.9fr) 4fr;gap:clamp(24px,3.4vw,64px);align-items:end}
+.hero-id{font-size:15px;line-height:1.62}
+.hero-id .who{font-weight:600}
+.hero-id .note{color:var(--shiqing-2)}
+.hero-go{display:grid;grid-template-columns:repeat(5,1fr);gap:clamp(14px,1.7vw,28px)}
+.hero-go a{display:block;border-top:2px solid currentColor;padding:10px 0 2px;text-decoration:none;position:relative}
+.hero-go a::before{content:"";position:absolute;left:0;top:-2px;height:5px;width:100%;background:currentColor;transform:scaleX(0);transform-origin:0 0;transition:transform .28s var(--ease)}
+.hero-go a:hover::before,.hero-go a:focus-visible::before{transform:none}
+.hero-go b{display:block;font-size:clamp(17px,1.26vw,21px);font-weight:600;line-height:1.4;white-space:nowrap}
+.hero-go span{font-size:13px;color:var(--shiqing-2);white-space:nowrap}
+.hero .hero-foot{--ring:var(--zhu-deep)}
+@media (max-width:1100px){.hero-expiry{display:none}}
+@media (max-width:899px),(max-aspect-ratio:1/1){
+  .hero{--h1:min(24.6vw,15svh);--top:82px;max-height:none}
+  .hero-title{flex-direction:column;align-items:flex-start;gap:calc(var(--h1) * .06)}
+  .hero-title .wide{display:none}
+  .hero-title .tall{display:block}
+  .plate img{object-position:50% 50%}
+  .hero-sub{top:calc(var(--top) + var(--h1) * 2.06 + 16px);left:calc(var(--gutter) + 2px)}
+  .hero-hint,.hero-top nav{display:none}
+  .map-link{margin-left:auto}
+  .hero-foot{display:block;bottom:18px}
+  .hero-id{font-size:14px;line-height:1.6}
+  .hero-id .who{display:none}
+  .hero-go{grid-template-columns:repeat(3,1fr);gap:0 14px;margin-top:10px}
+  .hero-go li:last-child{grid-column:span 2}
+  .hero-go a{border-top-width:1.5px;padding:0;min-height:44px;display:flex;align-items:center}
+  .hero-go b{font-size:15px}
+  .hero-go span{display:none}
+}
+@media (max-width:359px){.hero-go b{font-size:14px}}
+@media print{.hero-scene,.hero-sky{display:none}}

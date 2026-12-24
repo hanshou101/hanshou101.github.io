@@ -1,0 +1,29 @@
+.study-quote{margin-top:clamp(40px,4.6vw,76px);max-width:1120px}
+.study-quote p{font:400 clamp(23px,2.45vw,40px)/1.52 var(--knife);color:var(--hd)}
+.study-quote.small{margin-top:30px}
+.study-quote.small p{font-size:clamp(19px,1.6vw,26px)}
+.study-quote cite{display:block;margin-top:8px;font-style:normal;font-size:15px}
+.shelf{margin-top:clamp(52px,5.4vw,90px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:48px clamp(20px,2.2vw,36px)}
+.book{display:flex;flex-direction:column}
+.book-cover{display:block;transition:translate .24s var(--ease);background:#0F2238;outline:1.5px solid #C9D6E433}
+.book:hover .book-cover{translate:0 -8px}
+.cover{width:100%;height:auto}
+.tree{transform-box:fill-box;transform-origin:50% 100%;transition:rotate .5s var(--ease)}
+.book:hover .fall,.book:focus-within .fall{rotate:82deg}
+.book h3{font:400 clamp(21px,1.62vw,27px)/1.36 var(--knife);margin-top:18px}
+.book h3 a{color:var(--hd);text-decoration:none}
+.book h3 a:hover{text-decoration:underline;text-decoration-thickness:2px}
+.hook{margin-top:8px;color:var(--hd);line-height:1.6}
+.book .field{font-size:14px;line-height:1.6;margin-top:6px}
+.self{margin-top:14px;padding-top:14px;border-top:1.5px solid var(--line);font-size:15px;line-height:1.8;flex:1}
+.book-go{margin-top:18px}
+.fulltexts{margin-top:clamp(48px,5vw,80px)}
+.js .fulltexts{display:none}
+.fulltexts summary{min-height:48px;display:flex;align-items:center;cursor:pointer;border-top:1.5px solid var(--line);font-weight:600}
+.fulltexts .prose{padding:12px 0 40px;max-width:44em}
+.fulltexts .prose :is(h1,h2,h3){font:600 20px/1.5 var(--sans);letter-spacing:0;color:var(--hd)}
+.fulltexts .prose h1{font-size:26px}
+.fulltexts .prose :is(ol,ul):not(.flow,.branch){padding-left:1.4em;list-style:disc outside}
+.fulltexts .prose>*+*,.fulltexts .prose section>*+*{margin-top:1em}
+@media (max-width:1100px){.shelf{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:699px){.shelf{grid-template-columns:minmax(0,1fr);gap:56px}.book-cover{max-width:250px}}

@@ -1,0 +1,41 @@
+.rack{--b:clamp(15px,1.85vw,31px);display:flex;flex-wrap:wrap;gap:30px clamp(26px,3.6vw,66px);margin-top:clamp(34px,3.6vw,56px)}
+.balls{display:grid;grid-auto-flow:column;grid-template-rows:repeat(4,var(--b));grid-auto-columns:var(--b);gap:calc(var(--b) * .22)}
+.balls i{border-radius:50%;background:#A9D4C6}
+.rack figcaption{margin-top:14px;font-size:15px;line-height:1.45;max-width:15em}
+.rack b{display:block;font:400 clamp(30px,3vw,46px)/1.1 var(--knife);color:var(--hd)}
+.tables-quote{margin:clamp(40px,4.4vw,72px) 0 clamp(40px,4.4vw,70px);max-width:1080px}
+.tables-quote p{font:400 clamp(22px,2.15vw,34px)/1.5 var(--knife);color:var(--hd)}
+.tables-quote cite{display:block;margin-top:10px;font-style:normal;font-size:15px}
+.prints{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(34px,3.4vw,56px) clamp(16px,1.7vw,28px)}
+.print.big{grid-column:span 2}
+.print-art{height:clamp(196px,16.6vw,292px);background:#123F39;overflow:hidden;position:relative}
+.print-art svg{width:100%;height:100%}
+.print h3{font:400 clamp(20px,1.65vw,27px)/1.3 var(--knife);color:var(--hd);margin:15px 0 0 -.42em}
+.print-line{margin-top:5px;color:var(--hd)}
+.print-event{font-size:14px;line-height:1.55;margin-top:3px}
+.print details{font-size:15px;margin-top:4px}
+.print summary{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.28em;list-style:none}
+.print summary::-webkit-details-marker{display:none}
+.print summary:hover{text-decoration-thickness:3px}
+.print details[open] summary{color:var(--hd)}
+.print details li{border-top:1.5px solid var(--line);padding:7px 0}
+.lathe{height:100%;color:#F3EBDD}
+.lathe .grip{cursor:grab;touch-action:none}
+.lathe-ctl{position:absolute;right:14px;top:4px;display:flex;gap:16px;font-size:14px}
+.lathe-ctl label{width:128px}
+.prints-note{margin-top:clamp(34px,3vw,48px);font-size:14px}
+@media (max-width:899px){
+  .rack{gap:26px 22px}
+  .rack figure{flex:0 0 calc(50% - 11px)}
+  .prints{grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 14px}
+  .print-art{height:128px}
+  .print.big .print-art{height:178px}
+  .print h3{font-size:20px}
+  .print-line{font-size:15px;line-height:1.55}
+  .print-event{font-size:13px}
+  .print-art text{font-size:28px}
+  .lathe{display:flex;flex-direction:column}
+  .lathe svg{height:128px;flex:none}
+  .lathe-ctl{position:static;padding:0 12px}
+  .lathe-ctl label{flex:1;width:auto}
+}

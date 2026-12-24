@@ -1,0 +1,12 @@
+name = "ycw-site-api"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+routes = [
+  { pattern = "site-api.geeksuper.top", custom_domain = true }
+]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ycw-site-db"
+database_id = "<YOUR_D1_DATABASE_ID>"

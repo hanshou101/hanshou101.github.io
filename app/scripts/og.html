@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><title>分享图</title>
+<style>*{margin:0;box-sizing:border-box}body{width:1200px;height:630px;position:relative;overflow:hidden;color:#FCE9DC;background:linear-gradient(#17304F,#1F3A5C 18%,#50658A 48%,#6F7391 57%,#DE9A8E 65%,#E3B7A9 76%);font-family:-apple-system,"PingFang SC",sans-serif}
+img{position:absolute;left:0;top:-6px;width:1200px;height:750px}h1 svg{position:absolute;top:92px;height:150px;width:auto}h1 .l{left:58px}h1 .r{right:58px}
+.sub{position:absolute;left:62px;top:262px;font-size:27px;line-height:1.55}.foot{position:absolute;left:62px;right:62px;bottom:40px;color:#17304F;display:flex;justify-content:space-between;align-items:flex-end}.name{position:absolute;left:60px;top:34px;height:38px;width:auto}.foot p{font-size:25px;line-height:1.5}.foot b{font-size:27px;font-weight:600}.foot div{display:block}</style>
+<body><script type="module">
+import g from "../src/assets/heroGlyphs.json";
+const s=(k,c)=>`<svg class="${c}" viewBox="0 0 ${g[k].w} 1000" fill="currentColor"><path d="${g[k].d}"/></svg>`;
+const p=import.meta.glob("./.cache/d?.png",{eager:true,query:"?url",import:"default"});
+document.body.innerHTML=`<h1>${s("left","l")}${s("right","r")}</h1>${Object.values(p).map(u=>`<img src="${u}">`).join("")}<p class="sub">这行三个月一次改朝换代，<br>我每次都在第一批。</p>${s("name","name")}<div class="foot"><div><p>古法全栈开发 · 古法全栈安全 · 维新派 AI 小学生 · 量化小学生</p></div><b>hanshou101.github.io</b></div>`;
+await Promise.all([...document.images].map(i=>i.decode()));document.title="ready";
+</script></body>

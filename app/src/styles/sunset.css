@@ -1,0 +1,42 @@
+[data-sec=sunset]{--sky:linear-gradient(#D9B0AC,#A3707C 90px,#7A4058 210px,#5E3350 58%,#4B2A49)}
+.sec.sunset{padding-top:clamp(250px,20vw,310px)}
+.axiom{margin-top:clamp(30px,3.6vw,60px);font:400 clamp(25px,3.3vw,54px)/1.42 var(--knife);color:var(--hd)}
+.axiom span{display:block}
+.sunset h3{font:400 clamp(25px,2.1vw,34px)/1.3 var(--knife);color:var(--hd)}
+.bands{margin-top:clamp(56px,6vw,100px);position:relative}
+.scale{display:grid;grid-template-columns:repeat(9,1fr);font-size:14px;font-variant-numeric:tabular-nums;margin-right:calc(var(--gutter) * -1);padding-right:var(--gutter);border-bottom:1.5px solid var(--line);margin-bottom:26px}
+.scale span{border-left:1.5px solid var(--line);padding:0 0 5px 8px}
+.zeroed li{position:relative;padding:14px 0;border-bottom:1.5px solid var(--line)}
+.zeroed{margin:8px 0 clamp(44px,4.4vw,72px)}
+.z-text b{display:block;font-weight:600;color:var(--hd);line-height:1.5}
+.z-text span{font-size:15px}
+.z-band{background:#F0A58C;height:34px}
+.z-dates{font-size:14px;display:flex;gap:10px;align-items:center;white-space:nowrap}
+.stamp{background:var(--zhu);color:#FFF3E8;font-weight:600;padding:3px 9px;rotate:-2.5deg}
+.lasting{margin-top:12px}
+.lasting li{padding-bottom:20px}
+.l-band{background:#F0A58C;color:#3A1830;margin-right:calc(var(--gutter) * -1);height:clamp(44px,3.6vw,56px);display:flex;align-items:center;padding-left:16px}
+.l-band b{font:400 clamp(22px,1.75vw,28px)/1 var(--knife)}
+.lasting p{margin-top:9px;max-width:46em}
+.record{margin-top:clamp(56px,6vw,100px);display:grid;gap:16px clamp(28px,5vw,90px)}
+.record li{border-top:1.5px solid var(--line);padding:13px 0;display:grid;grid-template-columns:98px minmax(0,1fr);gap:14px}
+.record li>span{font-size:15px;font-variant-numeric:tabular-nums;padding-top:1px}
+.record .lead p{font-size:clamp(18px,1.4vw,22px);line-height:1.6;color:var(--hd)}
+.craft{margin-top:clamp(56px,6vw,100px);max-width:46em}
+.craft .eyes{margin-top:22px;font:400 clamp(23px,2.35vw,38px)/1.52 var(--knife);color:var(--hd)}
+.craft .keep{margin-top:26px}
+.craft .expiry{font-size:inherit;font-weight:600;color:var(--hd)}
+@media (min-width:1000px){
+  .zeroed li{min-height:102px;display:flex;align-items:center}
+  .z-text{max-width:34em}
+  .z-band{position:absolute;top:15px}
+  .z-dates{position:absolute;right:calc(100% - var(--end));top:56px}
+  .record{grid-template-columns:minmax(0,.62fr) minmax(0,2fr)}
+}
+/* 右缘有天色尺时，横条收在它左边，端头削成箭头：没有断口，还在往前。更窄的屏没有尺身，照旧铺出屏幕 */
+@media (min-width:1200px){
+  .sunset{--stop:64px}
+  .scale{margin-right:min(0px,calc(var(--stop) - var(--gutter)));padding-right:max(0px,calc(var(--gutter) - var(--stop)))}
+  .l-band{margin-right:calc(var(--stop) - var(--gutter));clip-path:polygon(0 0,calc(100% - 22px) 0,100% 50%,calc(100% - 22px) 100%,0 100%)}
+}
+@media (max-width:999px){.scale{display:none}.z-band{position:relative;margin:9px 0 0;left:0!important;width:calc(var(--m) * 9%)!important;height:20px}.z-dates{margin-top:9px}}

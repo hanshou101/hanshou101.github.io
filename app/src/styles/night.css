@@ -1,0 +1,70 @@
+.night{color:#C9DAE1;background:#1B3850}
+.night-stage{position:relative;overflow:hidden;padding:clamp(70px,8svh,110px) var(--gutter) 30px;background:linear-gradient(#0A1626,#10233A 40%,#1B3850 84%);display:flex;flex-direction:column;gap:clamp(12px,3svh,44px);min-height:min(100svh,1000px);justify-content:space-between}
+.night-stage>:not(.sky){position:relative}
+.sky{position:absolute;inset:0;transition:opacity .3s}
+.sky.dawn{opacity:var(--dawn,0);background:linear-gradient(#17304F,#33496E 34%,#B77F85 60%,#7A6A7E 72%,#1B3850 86%)}
+.sky.day{opacity:var(--day,0);background:linear-gradient(#1D4152,#2B5767 34%,#6E9FA4 60%,#437080 72%,#1B3850 86%)}
+.sky.dusk{opacity:var(--dusk,0);background:linear-gradient(#23223F,#3E3860 34%,#A3677A 60%,#5E4A68 72%,#1B3850 86%)}
+.night-top{display:flex;justify-content:space-between;gap:24px 60px;align-items:flex-start}
+.night h2{font:400 clamp(42px,5.7vw,96px)/1.14 var(--knife);color:#F4E9DA}
+.night .lede{margin-top:clamp(10px,1.8svh,20px)}
+.night-read{flex:none;width:15em;font-size:15px;line-height:1.55;display:block}
+.night-read span{display:block}
+.night-read b{display:block;font:400 clamp(34px,3.4vw,58px)/1.2 var(--knife);color:#F4E9DA}
+.nhill{position:relative;height:clamp(220px,29.6vw,500px)}
+.nhill img,.nhill canvas{position:absolute;inset:0;width:100%;height:100%}
+.nhill canvas{visibility:hidden}
+.nhill[data-live] canvas{visibility:visible}.nhill[data-live] img{visibility:hidden}
+.nhair{position:absolute;bottom:20%;width:1.5px;background:linear-gradient(#F4E9DA var(--pole),#C9DAE166 0)}
+.npeak{position:absolute;translate:22px -30%;font-size:14px;line-height:1.45;white-space:nowrap}
+.npeak b{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:600;color:#F4E9DA}
+.npeak b::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--deng)}
+.npeak span{display:block;padding-left:19px}
+.naxis{position:relative;display:grid;grid-template-columns:repeat(24,1fr);border-top:1.5px solid #5E8293;height:88px;margin-top:-4.6%}
+.naxis>span{position:relative;display:flex;flex-direction:column;align-items:center;font-size:13px;line-height:1;color:#A9C3CE}
+.naxis i{width:1.6px;background:#7FA3B3}
+.naxis .hot i{width:3px;background:var(--deng)}
+.naxis em{font-style:normal;position:absolute;top:38px;padding:3px 5px;font-variant-numeric:tabular-nums}
+.naxis [data-on] em{background:var(--deng);color:var(--shiqing);font-weight:600}
+.naxis small{position:absolute;top:64px;left:8%;width:184%;text-align:center;border-top:1.5px solid #5E8293;padding-top:7px;font-size:13px;color:#C9DAE1}
+/* 圆头直径 22px：滑动范围取首格中心到末格中心，圆头才会正落在选中的那一格上 */
+.naxis input{position:absolute;top:-24px;left:calc(100% / 48 - 11px);width:calc(100% - 100% / 24 + 22px);height:88px;opacity:0;cursor:ew-resize}
+.naxis input:focus-visible{opacity:1;background:none;outline:none}
+.naxis input:focus-visible::-webkit-slider-thumb{outline:3px solid #F4E9DA}
+.night figcaption{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;font-size:14px;min-height:46px;margin-top:6px}
+.night figcaption button{min-height:44px;font-weight:600;color:#F4E9DA;text-decoration:underline;text-underline-offset:.28em}
+.night-more{padding:clamp(48px,5.4vw,90px) var(--gutter) clamp(24px,2.6vw,40px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px clamp(32px,4.4vw,80px)}
+.night-more h3{font:400 clamp(22px,1.75vw,29px)/1.35 var(--knife);color:#F4E9DA;margin-bottom:18px}
+.night-more p{font-size:15px;margin-top:14px}
+.meter{display:block;height:20px;background:#0E2236}
+.meter i{display:block;height:100%;background:var(--deng)}
+.months{display:flex;gap:14px;align-items:flex-end;height:134px}
+.months li{flex:1;text-align:center;font-size:13px;line-height:1.5}
+.months b{font-weight:600;color:#F4E9DA;font-size:15px}
+.months i{display:block;background:#7FA3B3;margin:3px 0}
+.versus{display:grid;grid-template-columns:auto 1fr;gap:12px 16px;align-items:center;font-size:15px}
+.versus dd{margin:0;display:flex;align-items:center;gap:10px;font-weight:600;color:#F4E9DA;font-variant-numeric:tabular-nums}
+.versus i{height:20px;background:var(--deng);min-width:3px}.versus .dimmer{background:#7FA3B3}
+.night-exact{padding:0 var(--gutter) clamp(60px,6vw,100px)}
+.night-exact summary{display:inline-flex;align-items:center;min-height:46px;font-weight:600;color:#F4E9DA;text-decoration:underline;text-underline-offset:.28em;cursor:pointer;list-style:none}
+.night-exact summary::-webkit-details-marker{display:none}
+.night-exact ol{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:0 24px;margin:8px 0 12px}
+.night-exact li{display:flex;justify-content:space-between;border-bottom:1.5px solid #C9DAE140;padding:7px 0;font-size:15px}
+.night-exact li b{font-weight:600;color:#F4E9DA}
+.night-exact p{font-size:15px}
+@media (max-width:899px){
+  .night-stage{min-height:0;padding-bottom:16px}
+  .night-top{flex-direction:column}
+  .night-read{width:auto}
+  .nhill{height:210px;margin-top:26px}
+  .npeak{translate:-50% calc(-100% - 6px);text-align:center;font-size:13px}.npeak b{font-size:15px;justify-content:center}.npeak span{padding:0}
+  .npeak:nth-of-type(1){translate:-72% calc(-100% - 6px)}.npeak:nth-of-type(2){translate:-14% calc(-100% - 6px)}
+  .naxis{margin-top:-40px;height:132px}
+  .naxis em{font-size:12px;padding:2px 0}.naxis>span:nth-child(3n+2):not([data-on]) em,.naxis>span:nth-child(3n+1):not([data-on]) em{visibility:hidden}
+  .naxis [data-on] em{padding:2px 4px;z-index:1}
+  .naxis small{font-size:12px;letter-spacing:-.04em}
+  .naxis input{opacity:1;top:92px;height:40px}
+  .night-more{grid-template-columns:minmax(0,1fr)}
+}
+/* 窄屏一格只有十几像素，选中块比格子宽：紧挨它的那个刻度让位，隔一格就不会碰 */
+@media (max-width:767px){.naxis [data-near] em{visibility:hidden}}
